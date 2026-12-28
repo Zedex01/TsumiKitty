@@ -8,11 +8,15 @@ class Config:
             if getattr(sys, "frozen", False):
                 #print("DEBUG: Running as executeable")
                 CONFIG_FILE = Path(sys.executable).parent / "config.ini"
+                
             else:
                 #print("DEBUG: Running as script(.py)")
-                CONFIG_FILE = Path(__file__).parent.parent / "config.ini"
+                CONFIG_FILE = Path(__file__).parent.parent.parent / "config.ini"
+                
         else:
             CONFIG_FILE = Path(config_path)
+
+        print("DEBUG: Config file path: ", CONFIG_FILE)
         
         #Set config file path
         self.config_path = CONFIG_FILE 

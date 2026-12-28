@@ -26,15 +26,17 @@ from logging.handlers import TimedRotatingFileHandler
 from src.util.config import Config
 from src.util.Server import Server
 
+
+
 #Grab current Env Variables
 load_dotenv()
+
+#Create config object
+cfg = Config()
 
 intents = discord.Intents.default()
 intents.message_content = True
 intents.members = True
-
-#Create config object
-cfg = Config()
 
 #Set command Prefix
 PREFIX = cfg.get_str("Bot", "prefix")
@@ -92,9 +94,6 @@ def setup_logging():
 
     return logger
 
-
-#TODO: Add helper method to simplify adding more commands using server, logger and config etc
-
 #Loading modular commands (cogs)
 async def load_extensions():
     await bot.load_extension("src.commands.GetServerStatus")
@@ -102,19 +101,23 @@ async def load_extensions():
     await bot.load_extension("src.commands.Reload")
     #await bot.load_extension("src.commands.StartServer")
     #await bot.load_extension("src.commands.StopServer")
-    await bot.load_extension("src.commands.ListPlayers")
-    await bot.load_extension("src.commands.LinkAccount")
+    #await bot.load_extension("src.commands.ListPlayers")
+    #await bot.load_extension("src.commands.LinkAccount")
     #await bot.load_extension("src.commands.Locate")
     #await bot.load_extension("src.commands.LocateStructure")
     await bot.load_extension("src.commands.LogWatcherCog")
-    await bot.load_extension("src.commands.Find")
+    #await bot.load_extension("src.commands.Find")
 
-   
 
 # Main Function
 async def main():
+    print("DEBUG: Bot booting...")
+
+
+        
     logger = setup_logging()
     logger.info("Tsumikitty is starting")
+    
     async with bot:
         await load_extensions() #Load all command classes
         await bot.start(TOKEN)
